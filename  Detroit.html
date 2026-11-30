@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detroit Plus</title>
+<meta name="description" content="Detroit Plus – Garage toutes marques à Tanger : mécanique, carrosserie, peinture, diagnostic, climatisation. Voitures et camions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#121315;--bg-2:#1a1b1e;--card:#212226;--steel:#4a4c52;
+    --line:rgba(255,255,255,.08);--text:#e9e9ea;--muted:#9a9ba1;
+    --lime:#c8f31d;--radius:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+  h1,h2,h3,.brand{font-family:'Rajdhani',sans-serif;letter-spacing:.5px}
+  html[lang="ar"] body,html[lang="ar"] h1,html[lang="ar"] h2,html[lang="ar"] h3,html[lang="ar"] .stat b,html[lang="ar"] .badge b{font-family:'Cairo',sans-serif}
+  html[lang="ar"] *{letter-spacing:0 !important}
+  html[lang="ar"] body{line-height:1.8}
+  a{color:inherit;text-decoration:none}
+  .container{width:min(1160px,92%);margin:0 auto}
+  section{padding:100px 0}
+  .ltr{direction:ltr;unicode-bidi:embed;display:inline-block}
+
+  /* NAV */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.3s;padding:18px 0}
+  /* Blur lives on a pseudo-element: backdrop-filter on header itself would trap the fixed mobile nav inside it */
+  header::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(18,19,21,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);opacity:0;transition:opacity .3s}
+  header.scrolled{padding:10px 0}
+  header.scrolled::before{opacity:1}
+  .nav-cta{display:none}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .brand{font-size:1.7rem;font-weight:700;text-transform:uppercase;color:var(--lime);direction:ltr}
+  .brand span{color:#fff}
+  nav ul{display:flex;gap:30px;list-style:none}
+  nav a{font-size:.92rem;color:var(--muted);transition:.25s}
+  nav a:hover{color:var(--lime)}
+  .nav-right{display:flex;align-items:center;gap:16px}
+  .lang{display:flex;border:1px solid var(--line);border-radius:30px;overflow:hidden;direction:ltr}
+  .lang button{background:none;border:0;color:var(--muted);padding:7px 13px;font-size:.78rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:.25s}
+  .lang button:hover{color:var(--lime)}
+  .lang button.active{background:var(--lime);color:#111}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:50px;font-weight:600;font-size:.95rem;border:1.5px solid var(--lime);transition:.3s;cursor:pointer;font-family:inherit}
+  .btn-primary{background:var(--lime);color:#111}
+  .btn-primary:hover{background:transparent;color:var(--lime);box-shadow:0 0 30px rgba(200,243,29,.35)}
+  .btn-ghost{background:transparent;color:var(--lime)}
+  .btn-ghost:hover{background:var(--lime);color:#111}
+  .burger{display:none;background:none;border:0;cursor:pointer;width:30px;height:22px;position:relative}
+  .burger i{position:absolute;left:0;width:100%;height:2px;background:var(--lime);transition:.3s}
+  .burger i:nth-child(1){top:0}.burger i:nth-child(2){top:10px}.burger i:nth-child(3){top:20px}
+
+  /* HERO */
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:120px;
+    background:radial-gradient(900px 500px at 70% 55%,rgba(200,243,29,.10),transparent 60%),var(--bg)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:70px 70px;mask-image:radial-gradient(circle at 60% 50%,#000 0,transparent 70%);opacity:.5}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center}
+  .tag{display:inline-block;padding:6px 16px;border:1px solid var(--lime);color:var(--lime);border-radius:30px;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:22px}
+  .hero h1{font-size:clamp(2.6rem,5.6vw,4.8rem);line-height:1.08;font-weight:700;text-transform:uppercase}
+  .hero h1 em{font-style:normal;color:var(--lime);text-shadow:0 0 40px rgba(200,243,29,.35)}
+  .hero p{color:var(--muted);max-width:480px;margin:22px 0 36px;font-size:1.05rem}
+  .hero-btns{display:flex;gap:16px;flex-wrap:wrap}
+  .car-wrap svg{width:100%;height:auto;filter:drop-shadow(0 0 30px rgba(200,243,29,.25));animation:float 6s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-10px)}}
+  .wheel{transform-origin:center;transform-box:fill-box;animation:spin 8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* STATS */
+  .stats{padding:0;margin-top:-50px;position:relative;z-index:2}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .stat{padding:34px 20px;text-align:center;border-inline-end:1px solid var(--line)}
+  .stat:last-child{border:0}
+  .stat b{display:block;font-family:'Rajdhani';font-size:clamp(1.5rem,2.4vw,2.1rem);color:var(--lime);line-height:1.1;text-transform:uppercase;margin-bottom:6px}
+  .stat span{font-size:.85rem;color:var(--muted)}
+
+  /* HEADINGS */
+  .sec-head{text-align:center;max-width:640px;margin:0 auto 60px}
+  .sec-head small,.about small,.contact small.l{color:var(--lime);letter-spacing:3px;text-transform:uppercase;font-size:.8rem}
+  .sec-head h2{font-size:clamp(2rem,4vw,3rem);margin:8px 0 14px;text-transform:uppercase}
+  .sec-head p{color:var(--muted)}
+
+  /* SERVICES */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:36px 30px;transition:.35s;position:relative;overflow:hidden}
+  .card::after{content:"";position:absolute;inset-inline-start:0;bottom:0;height:3px;width:0;background:var(--lime);transition:.4s}
+  .card:hover{transform:translateY(-8px);border-color:rgba(200,243,29,.4);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .card:hover::after{width:100%}
+  .icon{width:58px;height:58px;border-radius:14px;background:rgba(200,243,29,.1);display:grid;place-items:center;margin-bottom:22px;flex:none}
+  .icon svg{width:28px;height:28px;stroke:var(--lime);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:1.4rem;margin-bottom:10px}
+  .card p{color:var(--muted);font-size:.95rem}
+
+  /* ABOUT */
+  .about{background:var(--bg-2)}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  .about h2{font-size:clamp(2rem,4vw,3rem);text-transform:uppercase;margin:8px 0 18px}
+  .about p{color:var(--muted);margin-bottom:26px}
+  .checks{list-style:none;display:grid;gap:14px}
+  .checks li{display:flex;gap:14px;align-items:flex-start}
+  .checks li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--lime);color:#111;font-weight:700;display:grid;place-items:center;font-size:.8rem;margin-top:2px}
+  .about-visual{aspect-ratio:1/1;border-radius:var(--radius);background:linear-gradient(145deg,var(--steel),#2b2c30);position:relative;overflow:hidden;display:grid;place-items:center;border:1px solid var(--line)}
+  .about-visual::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;border:2px dashed rgba(200,243,29,.5);animation:spin 30s linear infinite}
+  .about-visual::after{content:"";position:absolute;width:45%;aspect-ratio:1;border-radius:50%;border:10px solid var(--lime);box-shadow:0 0 50px rgba(200,243,29,.4)}
+  .badge{position:absolute;z-index:2;bottom:24px;inset-inline-start:24px;background:var(--bg);padding:16px 22px;border-radius:14px;border:1px solid var(--line)}
+  .badge b{color:var(--lime);font-family:'Rajdhani';font-size:1.8rem;display:block;line-height:1}
+  .badge span{font-size:.8rem;color:var(--muted)}
+
+  /* PROCESS */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+  .step{text-align:center;padding:10px 14px}
+  .step::before{counter-increment:s;content:"0" counter(s);display:grid;place-items:center;width:74px;height:74px;margin:0 auto 20px;border-radius:50%;border:2px solid var(--lime);color:var(--lime);font-family:'Rajdhani';font-size:1.7rem;font-weight:700;background:var(--bg)}
+  .step h3{margin-bottom:6px;font-size:1.25rem}
+  .step p{color:var(--muted);font-size:.92rem}
+
+  /* REVIEWS */
+  .reviews{background:var(--bg-2)}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .rev{background:var(--card);padding:32px;border-radius:var(--radius);border:1px solid var(--line)}
+  .stars{color:var(--lime);letter-spacing:3px;margin-bottom:14px}
+  .rev p{color:var(--muted);font-size:.95rem;margin-bottom:20px}
+  .rev b{font-size:.95rem}
+  .rev h3{font-size:1.35rem;margin-bottom:16px}
+  .checks.sm{gap:10px}
+  .checks.sm li{color:var(--muted);font-size:.93rem}
+  .checks.sm li::before{width:20px;height:20px;font-size:.68rem}
+  .info a:hover{color:var(--lime)}
+  .info .map{display:block;font-size:.8rem;color:var(--lime);margin-top:2px}
+
+  /* CONTACT */
+  .contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:50px}
+  .contact h2{font-size:clamp(2rem,4vw,3rem);text-transform:uppercase;margin-top:8px}
+  .info-list{display:grid;gap:22px;margin-top:30px}
+  .info{display:flex;gap:18px;align-items:center}
+  .info .icon{margin:0}
+  .info small{color:var(--muted);display:block;font-size:.8rem}
+  form{background:var(--card);padding:38px;border-radius:var(--radius);border:1px solid var(--line);display:grid;gap:16px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  input,select,textarea{width:100%;padding:15px 18px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--text);font-family:inherit;font-size:.95rem;transition:.25s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px rgba(200,243,29,.15)}
+  textarea{min-height:120px;resize:vertical}
+  .note{font-size:.85rem;color:var(--lime);min-height:1.2em}
+
+  footer{padding:40px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.88rem}
+  footer .brand{display:block;margin-bottom:8px}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.show{opacity:1;transform:none}
+
+  /* RESPONSIVE */
+  .brand,nav a,.btn{white-space:nowrap}
+  @media(max-width:1100px){
+    .hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr}
+    .services-grid,.rev-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr;row-gap:40px}
+    .stats-grid{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-inline-end:0}
+    .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
+    nav{position:fixed;top:0;bottom:0;inset-inline-end:0;width:75%;max-width:320px;background:var(--bg-2);padding:100px 30px;transform:translateX(100%);transition:.4s;border-inline-start:1px solid var(--line)}
+    html[dir="rtl"] nav{transform:translateX(-100%)}
+    nav.open,html[dir="rtl"] nav.open{transform:none}
+    nav ul{flex-direction:column;gap:26px}
+    nav a{font-size:1.1rem}
+    .burger{display:block;z-index:60}
+    .nav-right>.btn{display:none}
+    .nav-cta{display:block;margin-top:10px}
+    nav .nav-cta a{color:#111;font-size:.95rem}
+  }
+  @media(max-width:620px){
+    section{padding:70px 0}
+    .services-grid,.rev-grid,.steps,.row{grid-template-columns:1fr}
+    .brand{font-size:1.4rem}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="container nav">
+    <a href="#" class="brand">Detroit <span>Plus</span></a>
+    <nav id="menu">
+      <ul>
+        <li><a href="#services" data-i18n="nav_services"></a></li>
+        <li><a href="#about" data-i18n="nav_about"></a></li>
+        <li><a href="#process" data-i18n="nav_process"></a></li>
+        <li><a href="#commitments" data-i18n="nav_commit"></a></li>
+        <li><a href="#contact" data-i18n="nav_contact"></a></li>
+        <li class="nav-cta"><a href="#contact" class="btn btn-primary" data-i18n="cta_book"></a></li>
+      </ul>
+    </nav>
+    <div class="nav-right">
+      <div class="lang" id="lang">
+        <button data-lang="fr">FR</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="ar">AR</button>
+      </div>
+      <a href="#contact" class="btn btn-primary" data-i18n="cta_book"></a>
+      <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="reveal">
+      <span class="tag" data-i18n="tag"></span>
+      <h1 data-i18n-html="h1"></h1>
+      <p data-i18n="hero_p"></p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary" data-i18n="btn_quote"></a>
+        <a href="#services" class="btn btn-ghost" data-i18n="btn_services"></a>
+      </div>
+    </div>
+    <div class="car-wrap reveal">
+      <svg viewBox="0 0 800 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sports car">
+        <defs>
+          <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d5f66"/><stop offset="1" stop-color="#303136"/></linearGradient>
+          <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8f31d" stop-opacity=".25"/><stop offset="1" stop-color="#c8f31d" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path d="M30 188 C70 170 140 160 215 138 C265 90 345 62 430 62 C505 62 565 88 610 122 L735 135 C752 138 765 148 765 165 L765 192 C765 200 755 205 745 205 L60 205 C40 205 28 198 30 188Z" fill="url(#body)"/>
+        <path d="M30 188 C70 170 140 160 215 138 C265 90 345 62 430 62 C505 62 565 88 610 122 L735 135 C752 138 765 148 765 165" fill="none" stroke="#c8f31d" stroke-width="7" stroke-linecap="round"/>
+        <path d="M262 132 C300 98 360 80 425 80 C485 80 530 98 565 124 Z" fill="#7b7e86" opacity=".6"/>
+        <path d="M250 150 C330 130 440 125 560 140" fill="none" stroke="#c8f31d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M300 165 C390 150 480 150 560 158" fill="none" stroke="#c8f31d" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        <path d="M150 205 A62 62 0 0 1 274 205" fill="#18191b" stroke="#c8f31d" stroke-width="5"/>
+        <path d="M528 205 A62 62 0 0 1 652 205" fill="#18191b" stroke="#c8f31d" stroke-width="5"/>
+        <g><circle cx="212" cy="208" r="46" fill="#26272b" stroke="#6d6f76" stroke-width="4"/><g class="wheel"><circle cx="212" cy="208" r="26" fill="none" stroke="#c8f31d" stroke-width="3" stroke-dasharray="14 8"/></g><circle cx="212" cy="208" r="8" fill="#c8f31d"/></g>
+        <g><circle cx="590" cy="208" r="46" fill="#26272b" stroke="#6d6f76" stroke-width="4"/><g class="wheel"><circle cx="590" cy="208" r="26" fill="none" stroke="#c8f31d" stroke-width="3" stroke-dasharray="14 8"/></g><circle cx="590" cy="208" r="8" fill="#c8f31d"/></g>
+        <path d="M60 225 L745 225 L735 300 L90 300Z" fill="url(#refl)" opacity=".5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat"><b data-i18n="st1_b"></b><span data-i18n="stat1"></span></div>
+      <div class="stat"><b data-i18n="st2_b"></b><span data-i18n="stat2"></span></div>
+      <div class="stat"><b data-i18n="st3_b"></b><span data-i18n="stat3"></span></div>
+      <div class="stat"><b data-i18n="st4_b"></b><span data-i18n="stat4"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="sec-head reveal">
+      <small data-i18n="sv_small"></small>
+      <h2 data-i18n="sv_title"></h2>
+      <p data-i18n="sv_desc"></p>
+    </div>
+    <div class="services-grid">
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><h3 data-i18n="s1_t"></h3><p data-i18n="s1_d"></p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3 data-i18n="s2_t"></h3><p data-i18n="s2_d"></p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg></div><h3 data-i18n="s3_t"></h3><p data-i18n="s3_d"></p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="M5 17h14M3 13l2-6a2 2 0 0 1 2-1h10a2 2 0 0 1 2 1l2 6v4H3z"/><circle cx="7.5" cy="14.5" r="1"/><circle cx="16.5" cy="14.5" r="1"/></svg></div><h3 data-i18n="s4_t"></h3><p data-i18n="s4_d"></p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2s6 6 6 11a6 6 0 0 1-12 0c0-5 6-11 6-11z"/></svg></div><h3 data-i18n="s5_t"></h3><p data-i18n="s5_d"></p></div>
+      <div class="card reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></div><h3 data-i18n="s6_t"></h3><p data-i18n="s6_d"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="container about-grid">
+    <div class="reveal">
+      <small data-i18n="ab_small"></small>
+      <h2 data-i18n="ab_title"></h2>
+      <p data-i18n="ab_p"></p>
+      <ul class="checks">
+        <li data-i18n="ab_c1"></li>
+        <li data-i18n="ab_c2"></li>
+        <li data-i18n="ab_c3"></li>
+        <li data-i18n="ab_c4"></li>
+        <li data-i18n="ab_c5"></li>
+      </ul>
+    </div>
+    <div class="about-visual reveal">
+      <div class="badge"><b data-i18n="ab_badge_b"></b><span data-i18n="ab_badge"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="container">
+    <div class="sec-head reveal">
+      <small data-i18n="pr_small"></small>
+      <h2 data-i18n="pr_title"></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3 data-i18n="p1_t"></h3><p data-i18n="p1_d"></p></div>
+      <div class="step reveal"><h3 data-i18n="p2_t"></h3><p data-i18n="p2_d"></p></div>
+      <div class="step reveal"><h3 data-i18n="p3_t"></h3><p data-i18n="p3_d"></p></div>
+      <div class="step reveal"><h3 data-i18n="p4_t"></h3><p data-i18n="p4_d"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMITMENTS -->
+<section id="commitments" class="reviews">
+  <div class="container">
+    <div class="sec-head reveal">
+      <small data-i18n="cm_small"></small>
+      <h2 data-i18n="cm_title"></h2>
+      <p data-i18n="cm_desc"></p>
+    </div>
+    <div class="rev-grid">
+      <div class="rev reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h3 data-i18n="e1_t"></h3>
+        <ul class="checks sm"><li data-i18n="e1_1"></li><li data-i18n="e1_2"></li><li data-i18n="e1_3"></li></ul></div>
+      <div class="rev reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h3 data-i18n="e2_t"></h3>
+        <ul class="checks sm"><li data-i18n="e2_1"></li><li data-i18n="e2_2"></li><li data-i18n="e2_3"></li><li data-i18n="e2_4"></li></ul></div>
+      <div class="rev reveal"><div class="icon"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></svg></div><h3 data-i18n="e3_t"></h3>
+        <ul class="checks sm"><li data-i18n="e3_1"></li><li data-i18n="e3_2"></li><li data-i18n="e3_3"></li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <small class="l" data-i18n="ct_small"></small>
+      <h2 data-i18n="ct_title"></h2>
+      <p style="color:var(--muted);margin-top:14px" data-i18n="ct_p"></p>
+      <div class="info-list">
+        <div class="info"><div class="icon"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></div><div><small data-i18n="ct_phone"></small><a href="tel:+212539958672" class="ltr">05 39 95 86 72</a></div></div>
+        <div class="info"><div class="icon"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div><div><small data-i18n="ct_mobile"></small><a href="tel:+212661100883" class="ltr">+212 661 10 08 83</a></div></div>
+        <div class="info"><div class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg></div><div><small data-i18n="ct_email"></small><a href="mailto:Sted3plus1@gmail.com" class="ltr">Sted3plus1@gmail.com</a></div></div>
+        <div class="info"><div class="icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-6.5 8-12a8 8 0 0 0-16 0c0 5.5 8 12 8 12z"/><circle cx="12" cy="10" r="3"/></svg></div><div><small data-i18n="ct_addr"></small><span data-i18n="ct_addr_v"></span><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Mghogha%2C%20route%20de%20T%C3%A9touan%2C%20Tanger" target="_blank" rel="noopener" data-i18n="ct_map"></a></div></div>
+      </div>
+    </div>
+    <form id="form" class="reveal">
+      <div class="row">
+        <input type="text" name="name" data-i18n-ph="f_name" required>
+        <input type="tel" name="phone" data-i18n-ph="f_phone" required>
+      </div>
+      <div class="row">
+        <input type="text" name="vehicle" data-i18n-ph="f_vehicle">
+        <select name="service">
+          <option value="mechanics" data-i18n="s1_t"></option><option value="diagnostics" data-i18n="s2_t"></option><option value="brakes" data-i18n="s3_t"></option>
+          <option value="bodywork" data-i18n="s4_t"></option><option value="paint" data-i18n="s5_t"></option><option value="ac" data-i18n="s6_t"></option>
+          <option value="other" data-i18n="f_other"></option>
+        </select>
+      </div>
+      <textarea name="message" data-i18n-ph="f_msg"></textarea>
+      <button class="btn btn-primary" type="submit" style="justify-content:center" data-i18n="f_send"></button>
+      <div class="note" id="note"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <a href="#top" class="brand">Detroit <span>Plus</span></a>
+    © <span id="year"></span> Detroit Plus. <span data-i18n="rights"></span>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  fr: {
+    nav_services:"Services", nav_about:"À propos", nav_process:"Notre méthode", nav_commit:"Engagements", nav_contact:"Contact",
+    cta_book:"Prendre rendez-vous",
+    tag:"Réparation auto & camion · Tanger",
+    h1:"Votre garage <em>toutes marques</em> à Tanger",
+    hero_p:"Mécanique, carrosserie, peinture, électricité auto et diagnostic : notre atelier prend en charge les voitures et les camions de toutes marques, route de Tétouan à Tanger.",
+    btn_quote:"Devis gratuit", btn_services:"Nos services",
+    st1_b:"6", stat1:"Départements spécialisés",
+    st2_b:"Toutes marques", stat2:"Voitures & camions",
+    st3_b:"Gratuit", stat3:"Votre devis",
+    st4_b:"À domicile", stat4:"Récupération du véhicule",
+    sv_small:"Nos départements", sv_title:"Nos services",
+    sv_desc:"Notre atelier se compose de plusieurs départements équipés de matériel professionnel de marques internationales, pour les voitures comme pour les camions.",
+    s1_t:"Mécanique", s1_d:"Vidange, révision, mise à niveau et réparation moteur, direction et transmission, avec pont élévateur et chaîne de pré-contrôle technique.",
+    s2_t:"Diagnostic & électricité auto", s2_d:"Contrôle électronique de tous les calculateurs : les défauts sont détectés et localisés en quelques secondes pour une réparation immédiate.",
+    s3_t:"Freinage & trains roulants", s3_d:"Vérification complète du circuit de freinage (disques, plaquettes, étriers, flexibles…) et réglage des trains roulants par ordinateur.",
+    s4_t:"Carrosserie", s4_d:"Redressage sur marbre, débosselage et soudure de tôlerie : remise en état des véhicules accidentés, quelle que soit la marque.",
+    s5_t:"Peinture", s5_d:"Cabine de peinture professionnelle SAIMA, salle de préparation dédiée et peintures de marques qualifiées de très haute qualité.",
+    s6_t:"Climatisation", s6_d:"Assainissement, recharge et remise en état du circuit pour un air sain et une climatisation efficace toute l'année.",
+    ab_small:"Qui sommes-nous ?", ab_title:"Votre véhicule entre de bonnes mains",
+    ab_p:"Garage DETROIT PLUS est un atelier de réparation et d'entretien de voitures et de camions, de toutes les marques et de tous les types. Nos professionnels qualifiés en mécanique, carrosserie et peinture remettent vos véhicules à neuf, avec un accueil personnalisé et le respect des délais.",
+    ab_c1:"Équipe qualifiée en mécanique, carrosserie et peinture", ab_c2:"Pièces adaptées à votre véhicule, qualité garantie",
+    ab_c3:"Devis gratuit et transparence tarifaire", ab_c4:"Récupération de votre véhicule à domicile",
+    ab_c5:"Prise en charge de vos dossiers d'assurance et d'expertise",
+    ab_badge_b:"Tanger", ab_badge:"Route de Tétouan, km 4",
+    pr_small:"Comment ça marche", pr_title:"Simple. Transparent. Rapide.",
+    p1_t:"Accueil", p1_d:"Accueil et conseil personnalisés, à l'écoute de vos impératifs.",
+    p2_t:"Diagnostic", p2_d:"Le technicien expert établit un premier diagnostic, la durée d'intervention et la date de restitution.",
+    p3_t:"Réparation", p3_d:"L'ordre de réparation est établi et les travaux réalisés avec des pièces adaptées.",
+    p4_t:"Restitution", p4_d:"Véhicule nettoyé à l'intérieur et à l'extérieur, rendu dans les délais convenus.",
+    cm_small:"Nos promesses", cm_title:"Nos engagements",
+    cm_desc:"Pour vous garantir un service fiable et de qualité, nous prenons envers vous des engagements solides et durables.",
+    e1_t:"Réactivité", e1_1:"Rapidité d'intervention", e1_2:"Respect des délais convenus", e1_3:"Transparence tarifaire",
+    e2_t:"Qualité et sécurité", e2_1:"Matériel de pointe", e2_2:"Respect des normes de sécurité", e2_3:"Peintures conformes à la législation", e2_4:"Pièces d'origine",
+    e3_t:"Propreté et environnement", e3_1:"Nettoyage extérieur et intérieur du véhicule", e3_2:"Collecte des déchets", e3_3:"Respect de l'environnement",
+    ct_small:"Contactez-nous", ct_title:"Réservez votre réparation dès aujourd'hui",
+    ct_p:"Décrivez-nous votre véhicule et votre besoin : nous vous répondons rapidement avec un devis gratuit.",
+    ct_phone:"Téléphone", ct_mobile:"Mobile", ct_email:"E-mail", ct_addr:"Adresse",
+    ct_addr_v:"18 T, Quartier Mghogha Tabchicha B, km 4, route de Tétouan, Tanger", ct_map:"Voir sur la carte →",
+    f_name:"Votre nom", f_phone:"Numéro de téléphone", f_vehicle:"Véhicule (voiture / camion, marque, modèle)",
+    f_other:"Autre", f_msg:"Décrivez le problème...", f_send:"Envoyer la demande",
+    f_thanks:"Merci ! Ouverture de WhatsApp pour envoyer votre demande...",
+    wa_hello:"Bonjour Detroit Plus,", wa_name:"Nom", wa_phone:"Téléphone", wa_vehicle:"Véhicule", wa_service:"Service", wa_msg:"Message",
+    rights:"Tous droits réservés."
+  },
+  en: {
+    nav_services:"Services", nav_about:"About", nav_process:"Process", nav_commit:"Commitments", nav_contact:"Contact",
+    cta_book:"Book a Repair",
+    tag:"Car & Truck Repair · Tangier",
+    h1:"Your <em>all-makes</em> garage in Tangier",
+    hero_p:"Mechanics, bodywork, paint, auto electrics and diagnostics: our workshop services cars and trucks of every make, on the Tetouan road in Tangier.",
+    btn_quote:"Get a Free Quote", btn_services:"Our Services",
+    st1_b:"6", stat1:"Specialist departments",
+    st2_b:"All makes", stat2:"Cars & trucks",
+    st3_b:"Free", stat3:"Quotes",
+    st4_b:"From home", stat4:"Vehicle pick-up",
+    sv_small:"Our departments", sv_title:"Our Services",
+    sv_desc:"Our workshop is made up of several departments equipped with professional, internationally branded equipment, for cars and trucks alike.",
+    s1_t:"Mechanics", s1_d:"Oil changes, servicing, fluid top-ups and engine, steering and transmission repair, with a vehicle lift and a pre-inspection line.",
+    s2_t:"Diagnostics & Auto Electrics", s2_d:"Electronic check of every control unit: faults are detected and located in seconds for an immediate repair.",
+    s3_t:"Brakes & Alignment", s3_d:"Full inspection of the braking system (discs, pads, calipers, hoses…) and computerised wheel alignment.",
+    s4_t:"Bodywork", s4_d:"Frame straightening, dent removal and panel welding: we restore accident-damaged vehicles of any make.",
+    s5_t:"Paint", s5_d:"Professional SAIMA paint booth, a dedicated preparation room and only top-quality certified paint brands.",
+    s6_t:"Air Conditioning", s6_d:"Sanitising, regas and full repair of the system for clean air and efficient cooling all year round.",
+    ab_small:"Who we are", ab_title:"Your vehicle is in good hands",
+    ab_p:"Garage DETROIT PLUS is a repair and maintenance workshop for cars and trucks of every make and type. Our qualified mechanics, body and paint specialists bring your vehicles back to like-new condition, with personal service and on-time delivery.",
+    ab_c1:"Qualified team in mechanics, bodywork and paint", ab_c2:"Parts suited to your vehicle, guaranteed quality",
+    ab_c3:"Free quotes and transparent pricing", ab_c4:"Vehicle pick-up from your home",
+    ab_c5:"We handle your insurance and assessment paperwork",
+    ab_badge_b:"Tangier", ab_badge:"Tetouan road, km 4",
+    pr_small:"How it works", pr_title:"Simple. Transparent. Fast.",
+    p1_t:"Welcome", p1_d:"Personal welcome and advice, attentive to your needs.",
+    p2_t:"Diagnose", p2_d:"Our expert technician gives a first diagnosis, the repair time and the return date.",
+    p3_t:"Repair", p3_d:"A repair order is drawn up and the work is done with suitable parts.",
+    p4_t:"Hand-over", p4_d:"Your vehicle is cleaned inside and out and returned on the agreed date.",
+    cm_small:"Our promises", cm_title:"Our Commitments",
+    cm_desc:"To give our customers reliable, quality service, we make strong and lasting commitments to you.",
+    e1_t:"Responsiveness", e1_1:"Fast turnaround", e1_2:"Agreed deadlines respected", e1_3:"Transparent pricing",
+    e2_t:"Quality & Safety", e2_1:"State-of-the-art equipment", e2_2:"Safety standards respected", e2_3:"Legally compliant paints", e2_4:"Original parts",
+    e3_t:"Cleanliness & Environment", e3_1:"Vehicle cleaned inside and out", e3_2:"Waste collection", e3_3:"Respect for the environment",
+    ct_small:"Get in touch", ct_title:"Book your repair today",
+    ct_p:"Tell us about your vehicle and what it needs: we'll get back to you quickly with a free quote.",
+    ct_phone:"Phone", ct_mobile:"Mobile", ct_email:"Email", ct_addr:"Address",
+    ct_addr_v:"18 T, Quartier Mghogha Tabchicha B, km 4, Tetouan road, Tangier", ct_map:"View on map →",
+    f_name:"Your name", f_phone:"Phone number", f_vehicle:"Vehicle (car / truck, make, model)",
+    f_other:"Other", f_msg:"Describe the problem...", f_send:"Send Request",
+    f_thanks:"Thank you! Opening WhatsApp to send your request...",
+    wa_hello:"Hello Detroit Plus,", wa_name:"Name", wa_phone:"Phone", wa_vehicle:"Vehicle", wa_service:"Service", wa_msg:"Message",
+    rights:"All rights reserved."
+  },
+  ar: {
+    nav_services:"خدماتنا", nav_about:"من نحن", nav_process:"طريقة العمل", nav_commit:"التزاماتنا", nav_contact:"اتصل بنا",
+    cta_book:"احجز موعدًا",
+    tag:"إصلاح السيارات والشاحنات · طنجة",
+    h1:"ورشتكم لإصلاح <em>جميع</em> الماركات في طنجة",
+    hero_p:"ميكانيك، هيكل، صباغة، كهرباء السيارات وتشخيص إلكتروني: ورشتنا تتكفل بالسيارات والشاحنات من جميع الماركات، على طريق تطوان بطنجة.",
+    btn_quote:"احصل على عرض سعر مجاني", btn_services:"خدماتنا",
+    st1_b:"6", stat1:"أقسام متخصصة",
+    st2_b:"جميع الماركات", stat2:"سيارات وشاحنات",
+    st3_b:"مجاني", stat3:"عرض السعر",
+    st4_b:"من منزلك", stat4:"نستلم سيارتك",
+    sv_small:"أقسامنا", sv_title:"خدماتنا",
+    sv_desc:"تتكون ورشتنا من عدة أقسام مجهزة بمعدات احترافية من ماركات عالمية، للسيارات كما للشاحنات.",
+    s1_t:"الميكانيك", s1_d:"تغيير الزيت، المراجعة، ضبط المستويات وإصلاح المحرك والمقود وناقل الحركة، مع رافعة سيارات وخط للفحص التقني المسبق.",
+    s2_t:"التشخيص وكهرباء السيارات", s2_d:"فحص إلكتروني لجميع حواسيب السيارة: تُكتشف الأعطال وتُحدَّد أماكنها في ثوانٍ لإصلاح فوري.",
+    s3_t:"الفرامل وضبط الزوايا", s3_d:"فحص شامل لدائرة الفرامل (الأقراص، الوسادات، الملاقط، الأنابيب المرنة…) وضبط الزوايا بالحاسوب.",
+    s4_t:"الهيكل", s4_d:"تقويم الهيكل على المنصة، إزالة الانبعاجات ولحام الصفائح: إصلاح السيارات المتضررة من الحوادث، مهما كانت ماركتها.",
+    s5_t:"الصباغة", s5_d:"مقصورة صباغة احترافية من ماركة SAIMA، قاعة مخصصة للتحضير وصباغات من ماركات معتمدة عالية الجودة.",
+    s6_t:"تكييف الهواء", s6_d:"تعقيم الدائرة وإعادة تعبئتها وإصلاحها لهواء صحي وتكييف فعّال طوال السنة.",
+    ab_small:"من نحن؟", ab_title:"سيارتك بين أيدٍ أمينة",
+    ab_p:"ورشة DETROIT PLUS متخصصة في إصلاح وصيانة السيارات والشاحنات من جميع الماركات والأنواع. يعيد مهنيونا المؤهلون في الميكانيك والهيكل والصباغة مركباتكم كالجديدة، مع استقبال شخصي واحترام للآجال.",
+    ab_c1:"فريق مؤهل في الميكانيك والهيكل والصباغة", ab_c2:"قطع غيار ملائمة لسيارتك وجودة مضمونة",
+    ab_c3:"عرض سعر مجاني وأسعار شفافة", ab_c4:"استلام سيارتك من منزلك",
+    ab_c5:"التكفل بملفات التأمين والخبرة في حالة حادث",
+    ab_badge_b:"طنجة", ab_badge:"طريق تطوان، الكيلومتر 4",
+    pr_small:"كيف نعمل", pr_title:"بسيط. شفاف. سريع.",
+    p1_t:"الاستقبال", p1_d:"استقبال ونصائح شخصية مع مراعاة متطلباتك.",
+    p2_t:"التشخيص", p2_d:"يحدد التقني الخبير التشخيص الأولي ومدة التدخل وتاريخ التسليم.",
+    p3_t:"الإصلاح", p3_d:"يُحرَّر أمر الإصلاح وتُنجَز الأشغال بقطع غيار ملائمة.",
+    p4_t:"التسليم", p4_d:"سيارة نظيفة من الداخل والخارج، تُسلَّم في الآجال المتفق عليها.",
+    cm_small:"وعودنا", cm_title:"التزاماتنا",
+    cm_desc:"لنضمن لكم خدمة موثوقة وعالية الجودة، نلتزم تجاهكم بالتزامات متينة ودائمة.",
+    e1_t:"سرعة الاستجابة", e1_1:"سرعة التدخل", e1_2:"احترام الآجال المتفق عليها", e1_3:"شفافية الأسعار",
+    e2_t:"الجودة والسلامة", e2_1:"معدات متطورة", e2_2:"احترام معايير السلامة", e2_3:"صباغات مطابقة للقانون", e2_4:"قطع غيار أصلية",
+    e3_t:"النظافة والبيئة", e3_1:"تنظيف السيارة من الخارج والداخل", e3_2:"جمع النفايات", e3_3:"احترام البيئة",
+    ct_small:"تواصل معنا", ct_title:"احجز إصلاح سيارتك اليوم",
+    ct_p:"صف لنا سيارتك وحاجتك، وسنرد عليك بسرعة بعرض سعر مجاني.",
+    ct_phone:"الهاتف", ct_mobile:"الهاتف المحمول", ct_email:"البريد الإلكتروني", ct_addr:"العنوان",
+    ct_addr_v:"18 T، حي مغوغة (Tabchicha B)، الكيلومتر 4، طريق تطوان، طنجة", ct_map:"عرض على الخريطة ←",
+    f_name:"الاسم", f_phone:"رقم الهاتف", f_vehicle:"المركبة (سيارة / شاحنة، الماركة، الطراز)",
+    f_other:"أخرى", f_msg:"صف المشكلة...", f_send:"إرسال الطلب",
+    f_thanks:"شكرًا لك! جارٍ فتح واتساب لإرسال طلبك...",
+    wa_hello:"مرحبًا Detroit Plus،", wa_name:"الاسم", wa_phone:"الهاتف", wa_vehicle:"المركبة", wa_service:"الخدمة", wa_msg:"الرسالة",
+    rights:"جميع الحقوق محفوظة."
+  }
+};
+
+let current = 'fr';
+
+function setLang(lang){
+  if(!I18N[lang]) lang = 'fr';
+  current = lang;
+  const d = I18N[lang];
+  // Switching LTR/RTL moves the closed mobile menu to the other side: skip its slide animation
+  const nav = document.getElementById('menu');
+  nav.style.transition = 'none';
+  requestAnimationFrame(() => requestAnimationFrame(() => nav.style.transition = ''));
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = d[el.dataset.i18n]);
+  document.querySelectorAll('[data-i18n-html]').forEach(el => el.innerHTML = d[el.dataset.i18nHtml]);
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = d[el.dataset.i18nPh]);
+  document.querySelectorAll('#lang button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  document.title = 'Detroit Plus | ' + d.tag;
+  try { localStorage.setItem('dp-lang', lang); } catch(e){}
+}
+
+document.querySelectorAll('#lang button').forEach(b => b.onclick = () => setLang(b.dataset.lang));
+
+// Initial language: saved choice, else browser language, else French
+let initial = 'fr';
+try {
+  const saved = localStorage.getItem('dp-lang');
+  if (saved) initial = saved;
+  else {
+    const nav = (navigator.language || 'fr').slice(0,2);
+    if (I18N[nav]) initial = nav;
+  }
+} catch(e){}
+setLang(initial);
+
+// Sticky header
+const header = document.querySelector('header');
+addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 40));
+
+// Mobile menu
+const menu = document.getElementById('menu');
+document.getElementById('burger').onclick = () => menu.classList.toggle('open');
+menu.querySelectorAll('a').forEach(a => a.onclick = () => menu.classList.remove('open'));
+
+// Reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+}), { threshold: .15 });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 3) * 0.1 + 's';
+  io.observe(el);
+});
+
+// Form → WhatsApp (international format, no + or spaces) – mobile number from the shop presentation
+const WHATSAPP_NUMBER = '212661100883';
+document.getElementById('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target), d = I18N[current];
+  const sel = e.target.elements.service;
+  const service = sel.options[sel.selectedIndex].text + ' [' + f.get('service') + ']'; // readable label + stable code
+  const text = encodeURIComponent(
+    `${d.wa_hello}\n${d.wa_name}: ${f.get('name')}\n${d.wa_phone}: ${f.get('phone')}\n${d.wa_vehicle}: ${f.get('vehicle')}\n${d.wa_service}: ${service}\n${d.wa_msg}: ${f.get('message')}`
+  );
+  document.getElementById('note').textContent = d.f_thanks;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
+  e.target.reset();
+});
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
